@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Início | BoostAds </title>
+
+  <!--
+    Fonte usada: Poppins.
+    Requer conexão com internet (Google Fonts). Se preferir não depender, remova essa linha
+    e use fonts locais ou genéricas no CSS.
+  -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Link para o CSS principal (coloque style.css na mesma pasta que este index.html) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===========================
+       HEADER / NAVBAR
+       - Navbar simples, responsiva
+       - A classe "active" indica a página atual (use aria-current para acessibilidade)
+  ============================ -->
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Navegação principal">
+      <!-- Logo / nome do site: substitua por sua imagem se quiser -->
+      <h1 class="logo"><a href="index.html"><img src="img/Logo da BoostAds.png" width="100%"></a></h1>
+
+      <!-- Links principais -->
+      <ul class="nav-links">
+        <!-- aria-current="page" deixa claro para leitores de tela -->
+        <li><a href="index.html" class="active" aria-current="page">Início</a></li>
+        <li><a href="portifolio/portfolio.html">Portfólio</a></li>
+        <li><a href="afiliacao/afiliacoes.html">Afiliações</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===========================
+       MAIN CONTENT (Hero + Destaques)
+  ============================ -->
+  <main>
+    <!-- HERO: apresentação curta, CTA para portfólio -->
+    <section class="hero" aria-label="Apresentação">
+      <div class="hero-inner">
+        <h2>Olá, eu sou <strong>Douglas Dal Osto</strong></h2>
+        <p class="lead">Gestor de tráfego e afiliado digital. Transformando cliques em resultados.</p>
+        <!-- Link interno para portfólio -->
+        <a class="btn" href="/portifolio/portfolio.html">Ver portfólio</a>
+      </div>
+    </section>
+
+    <!-- DESTAQUES: mini-cards com principais produtos/serviços -->
+    <section class="destaques" aria-label="Destaques">
+      <h3>Principais Produtos Afiliados</h3>
+      <div class="cards">
+        <!-- Card 1 -->
+        <article class="card">
+          <!-- Coloque imagens em /img/produto1.jpg -->
+          <img src="afiliacao/img/Produto1.png" alt="Miniatura Produto 1">
+          <h4>Shine Armor Fortify Quick Coat</h4>
+          <p class="card-desc">O Revestimento Cerâmico Que Revoluciona o Cuidado Automotivo.</p>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card">
+          <img src="img/produto2.jpg" alt="Miniatura Produto 2">
+          <h4>Produto 2</h4>
+          <p class="card-desc">Breve frase que descreve o benefício do produto.</p>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card">
+          <img src="img/produto3.jpg" alt="Miniatura Produto 3">
+          <h4>Produto 3</h4>
+          <p class="card-desc">Breve frase que descreve o benefício do produto.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===========================
+       FOOTER: informações de copyright e contatos
+  ============================ -->
+  <footer>
+    <div class="footer-inner">
+      <p>© 2025 Douglas Dal Osto — Todos os direitos reservados</p>
+      <!-- Exemplo de contato/links (substitua pelas suas redes) -->
+      <p class="contatos">
+        <a href="https://www.youtube.com/@BoostAdsMarketing" target="_blank" rel="noopener noreferrer">| Meu canal no YouTube |</a>
+        <p> WhatsApp para contato sobre gestão de tráfego para sua empresa <b>+55 41 99527-4802</b></p>
+        <p> boost.ads.gestaodetrafego@gmail.com </p>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
