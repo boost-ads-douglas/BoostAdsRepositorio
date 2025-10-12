@@ -45,8 +45,8 @@ h1, h2, h3, h4 {
 /* ======= HERO ======= */
 .hero {
   text-align: center;
-  padding: 4rem 1rem;
-  background: linear-gradient(135deg, #007bff, #00c6ff);
+  padding: 1rem 1rem;
+  background: linear-gradient(135deg, #202325, #030303);
   color: white;
   border-radius: 12px;
 
@@ -148,4 +148,7 @@ footer {
   margin-top: 2rem;
   box-shadow: 0 -2px 10px rgba(0,0,0,0.5);
   color: #eaeaea;
+}
+.lable-portfolio {
+  text-align: center;
 }
