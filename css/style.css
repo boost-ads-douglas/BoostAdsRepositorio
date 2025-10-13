@@ -155,7 +155,7 @@ footer {
 
 .video-container {
   position: relative;
-  padding-bottom: 56.25%; /* proporção 16:9 */
+  padding-bottom: 35%; /* proporção 16:9 */
   height: 0;
   overflow: hidden;
   max-width: 100%;
@@ -170,3 +170,23 @@ footer {
   height: 100%;
   border: 0;
 }
+
+.sound-btn {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.7);
+    color: white;
+    border: none;
+    padding: 16px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    }
+
+    .sound-btn:hover {
+      background: rgba(255,255,255,0.9);
+      color: #000;
+    }
