@@ -1,171 +1,161 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Início | BoostAds </title>
-
-  <!--
-    Fonte usada: Poppins.
-    Requer conexão com internet (Google Fonts). Se preferir não depender, remova essa linha
-    e use fonts locais ou genéricas no CSS.
-  -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-  <!-- Link para o CSS principal (coloque style.css na mesma pasta que este index.html) -->
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HP Mechanics | ERP Oficina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <!-- ===========================
-       HEADER / NAVBAR
-       - Navbar simples, responsiva
-       - A classe "active" indica a página atual (use aria-current para acessibilidade)
-  ============================ -->
-  <header>
-    <nav class="navbar" role="navigation" aria-label="Navegação principal">
-      <!-- Logo / nome do site: substitua por sua imagem se quiser -->
-      <h1 class="logo"><a href="index.html"><img src="img/Logo da BoostAds.png" width="20%"></a></h1>
-      <!-- Links principais -->
-      <ul class="nav-links">
-        <!-- aria-current="page" deixa claro para leitores de tela -->
-        <li><a href="index.html" class="active" aria-current="page">Início</a></li>
-        <li><a href="portifolio/portfolio.html">Portfólio</a></li>
-        <li><a href="afiliacao/afiliacoes.html">Afiliações</a></li>
-      </ul>
-    </nav>
-  </header>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>HP Mechanics</h1>
+        <p>ERP de Oficina</p>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="estoque">Estoque</button>
+        <button class="nav-btn" data-section="clientes">Clientes</button>
+        <button class="nav-btn" data-section="caixa">Caixa</button>
+        <button class="nav-btn" data-section="relatorios">Relatório do Dia</button>
+      </nav>
+    </aside>
 
-  <!-- ===========================
-       MAIN CONTENT (Hero + Destaques)
-  ============================ -->
-  <main>
-    <!-- HERO: apresentação curta, CTA para portfólio -->
-    <section class="hero" aria-label="Apresentação">
-      <div class="hero-inner">
-<!--Vide de demonstração na pagina inicial-->
-       <div class="video-container">
-        <iframe id="ytplayer"
-          src="https://www.youtube.com/embed/JHJB0VWM94U?autoplay=1&mute=1&controls=0&rel=0&showinfo=0&modestbranding=1&enablejsapi=1"
-          title="YouTube video player" frameborder="0" 
-          allow="autoplay; encrypted-media" allowfullscreen>
-        </iframe>
-          <div id="player"></div>
-  <button class="sound-btn" id="soundToggle">🔊 Ativar som</button>
-        </div> 
+    <main class="content">
+      <section id="dashboard" class="section active">
+        <header>
+          <h2>Dashboard</h2>
+          <p>Interface inspirada em ERPs modernos como Odoo, Bling e Omie.</p>
+        </header>
+        <div class="cards-grid" id="dashboardCards"></div>
+        <div class="chart-card">
+          <h3>Resumo Financeiro do Dia</h3>
+          <canvas id="dashboardChart"></canvas>
+        </div>
+      </section>
 
-         
+      <section id="estoque" class="section">
+        <header>
+          <h2>Gerenciamento de Estoque</h2>
+        </header>
+        <form id="produtoForm" class="card form-grid">
+          <input type="hidden" id="produtoId" />
+          <label>Nome / Modelo<input id="nomeModelo" required /></label>
+          <label>Data e Hora de Entrada<input id="dataEntrada" type="datetime-local" required /></label>
+          <label>Fabricante<input id="fabricante" required /></label>
+          <label>NS<input id="ns" required /></label>
+          <label>Referência<input id="referencia" required /></label>
+          <label>Aplicações<input id="aplicacoes" required /></label>
+          <label>Preço de Custo<input id="precoCusto" type="number" min="0" step="0.01" required /></label>
+          <label>Preço de Revenda<input id="precoRevenda" type="number" min="0" step="0.01" required /></label>
+          <div class="actions">
+            <button type="submit" class="btn-primary">Salvar Produto</button>
+            <button type="button" id="cancelarEdicaoProduto" class="btn-secondary">Cancelar</button>
+          </div>
+        </form>
+        <div class="card">
+          <h3>Produtos Cadastrados</h3>
+          <div class="table-wrap"><table id="produtosTabela"></table></div>
+        </div>
+      </section>
+
+      <section id="clientes" class="section">
+        <header><h2>Cadastro de Clientes</h2></header>
+        <form id="clienteForm" class="card form-grid two-cols">
+          <input type="hidden" id="clienteId" />
+          <label>Nome Completo<input id="clienteNome" required /></label>
+          <label>WhatsApp<input id="clienteWhatsapp" required /></label>
+          <label>Telefone<input id="clienteTelefone" required /></label>
+          <label>Endereço<input id="clienteEndereco" required /></label>
+          <label>Crédito do Cliente (opcional para o caixa)<input id="clienteCredito" type="number" min="0" step="0.01" value="0" /></label>
+          <div class="actions">
+            <button type="submit" class="btn-primary">Salvar Cliente</button>
+            <button type="button" id="cancelarEdicaoCliente" class="btn-secondary">Cancelar</button>
+          </div>
+        </form>
+        <div class="card">
+          <h3>Clientes Cadastrados</h3>
+          <div class="table-wrap"><table id="clientesTabela"></table></div>
+        </div>
+      </section>
+
+      <section id="caixa" class="section">
+        <header><h2>CAIXA</h2></header>
+
+        <div class="cards-grid caixa-grid">
+          <article class="card">
+            <h3>Troco Inicial do Dia</h3>
+            <label>Valor de Entrada<input id="trocoInicial" type="number" min="0" step="0.01" /></label>
+            <button id="salvarTroco" class="btn-primary">Registrar Entrada em Caixa</button>
+          </article>
+
+          <article class="card">
+            <h3>Venda de Produto em Estoque</h3>
+            <label>Produto
+              <select id="produtoCaixa"></select>
+            </label>
+            <label>Preço Automático<input id="valorProdutoCaixa" type="number" readonly /></label>
+            <label class="switch-wrap">Venda por troca (desconto)
+              <input type="checkbox" id="toggleDesconto" />
+            </label>
+            <label id="descontoLabel" class="hidden">Desconto Manual<input id="descontoManual" type="number" min="0" step="0.01" value="0" /></label>
+            <label>Cliente (usar crédito opcional)
+              <select id="clienteCaixa"></select>
+            </label>
+            <label class="switch-wrap">Debitar no crédito do cliente
+              <input type="checkbox" id="usarCreditoCliente" />
+            </label>
+            <button id="adicionarProdutoVenda" class="btn-primary">Adicionar Produto à Venda</button>
+          </article>
+
+          <article class="card">
+            <h3>Serviço / Peça Manual</h3>
+            <label>Descrição<input id="manualDescricao" /></label>
+            <label>Valor<input id="manualValor" type="number" min="0" step="0.01" /></label>
+            <button id="adicionarManualVenda" class="btn-primary">Adicionar Item Manual</button>
+          </article>
+
+          <article class="card">
+            <h3>Sangria</h3>
+            <label>Motivo<input id="sangriaMotivo" /></label>
+            <label>Valor<input id="sangriaValor" type="number" min="0" step="0.01" /></label>
+            <button id="adicionarSangria" class="btn-danger">Registrar Sangria</button>
+          </article>
+        </div>
+
+        <div class="card">
+          <h3>Entradas da Venda Atual</h3>
+          <ul id="listaVendaAtual" class="list"></ul>
+          <div class="actions">
+            <button id="confirmarVenda" class="btn-primary">Confirmar Venda (adiciona na lista)</button>
+            <button id="finalizarVenda" class="btn-success">Finalizar Total da Venda</button>
+            <button id="irRelatorio" class="btn-secondary">Finalizar Dia (ir para relatório)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Vendas Confirmadas em Aberto</h3>
+          <ul id="listaVendasConfirmadas" class="list"></ul>
+        </div>
+      </section>
+
+      <section id="relatorios" class="section">
+        <header><h2>Relatório do Dia</h2></header>
+        <div id="relatorioConteudo" class="card"></div>
+        <div class="actions">
+          <button id="imprimirRelatorio" class="btn-primary">Imprimir Relatório</button>
+          <button id="finalizarDia" class="btn-danger">Finalizar Dia (limpar operações)</button>
+          <button id="voltarCaixa" class="btn-secondary">Voltar ao Caixa</button>
+        </div>
+      </section>
+    </main>
   </div>
-<!--Script co a API do youtube para a reprodução e controle do video inicial-->
-  <script>
-  // Carrega a API do YouTube
-  var tag = document.createElement('script');
-  tag.src = "https://www.youtube.com/iframe_api";
-  var firstScriptTag = document.getElementsByTagName('script')[0];
-  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 
-  var player;
-  var isMuted = true; // Começa mudo
-
-  function onYouTubeIframeAPIReady() {
-    player = new YT.Player('player', {
-      height: '100%',
-      width: '100%',
-      videoId: 'JHJB0VWM94U',
-      playerVars: {
-        autoplay: 1,
-        mute: 1,
-        loop: 1,
-        playlist: 'JHJB0VWM94U',
-        controls: 0,
-        modestbranding: 1,
-        rel: 0,
-        showinfo: 0
-      },
-      events: {
-        'onReady': onPlayerReady,
-        'onStateChange': onPlayerStateChange
-      }
-    });
-  }
-
-  function onPlayerReady(event) {
-    event.target.playVideo();
-  }
-
-  function onPlayerStateChange(event) {
-    if (event.data === YT.PlayerState.ENDED) {
-      player.seekTo(0);
-      player.playVideo();
-    }
-  }
-
-  // Botão de toggle de som
-  const button = document.getElementById('soundToggle');
-  button.addEventListener('click', () => {
-    if (isMuted) {
-      player.unMute();
-      button.textContent = '🔇 Desativar som';
-      isMuted = false;
-    } else {
-      player.mute();
-      button.textContent = '🔊 Ativar som';
-      isMuted = true;
-    }
-  });
-</script>
-
-      </div>
-    </section>
-
-    <div class="lable-portfolio">
-     <p class="lead">Gestor de tráfego e afiliado digital. Transformando cliques em resultados.</p>
-        <!-- Link interno para portfólio -->
-        <a class="btn" href="portifolio/portfolio.html">Ver portfólio</a>
-    </div>
-
-    <!-- DESTAQUES: mini-cards com principais produtos/serviços -->
-    <section class="destaques" aria-label="Destaques">
-      <h3>Principais Produtos Afiliados</h3>
-      <div class="cards">
-        <!-- Card 1 -->
-        <article class="card">
-          <!-- Coloque imagens em /img/produto1.jpg -->
-          <img src="afiliacao/img/Produto1.png"  width="25%" alt="Miniatura Produto 1">
-          <h4>Shine Armor Fortify Quick Coat</h4>
-          <p class="card-desc">O Revestimento Cerâmico Que Revoluciona o Cuidado Automotivo.</p>
-        </article>
-
-        <!-- Card 2 -->
-        <article class="card">
-          <img src="img/produto2.jpg" alt="Miniatura Produto 2">
-          <h4>Produto 2</h4>
-          <p class="card-desc">Breve frase que descreve o benefício do produto.</p>
-        </article>
-
-        <!-- Card 3 -->
-        <article class="card">
-          <img src="img/produto3.jpg" alt="Miniatura Produto 3">
-          <h4>Produto 3</h4>
-          <p class="card-desc">Breve frase que descreve o benefício do produto.</p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===========================
-       FOOTER: informações de copyright e contatos
-  ============================ -->
-  <footer>
-    <div class="footer-inner">
-      <p>© 2025 Douglas Dal Osto — Todos os direitos reservados</p>
-      <!-- Exemplo de contato/links (substitua pelas suas redes) -->
-      <p class="contatos">
-        <a href="https://www.youtube.com/@BoostAdsMarketing" target="_blank" rel="noopener noreferrer">| Meu canal no YouTube |</a>
-        <p> WhatsApp para contato sobre gestão de tráfego para sua empresa <b>+55 41 99527-4802</b></p>
-        <p> boost.ads.gestaodetrafego@gmail.com </p>
-      </p>
-    </div>
-  </footer>
+  <script type="module" src="js/app.js"></script>
 </body>
-
 </html>

@@ -1,0 +1,15 @@
+{
+  "products": [],
+  "clients": [],
+  "cash": {
+    "initialAmount": 0,
+    "currentSale": [],
+    "confirmedSales": [],
+    "withdrawals": [],
+    "removedEntries": []
+  },
+  "reports": {
+    "sales": [],
+    "day": []
+  }
+}
